@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Витрати">
+<meta name="theme-color" content="#a8205a">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADHUlEQVR4Xu3dsU7bUBiGYVN16NqxG1wVElwfElwVIyMrY4dIVdTEjr9gx8f/eR51pMTgz+9Jlvbu9f5pgHN++LUwxjgwDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yP/O/Usrj+8v0z/P28FzqB07cdfgPxl0cxJjehtLXOK6exbF+JtLLOBaZRW8TqT+OxWfRz0SKf5RddRnDsPr331blcay9jIPbvMomah4rm9ywem9UC5Zjk2WUTEi1cWy1jJJHTLVxsKBS49g2G/XiUWccE8v4+vg8/rPgs3VWCxtdRJFxTC/jv9/U14d9zFJkHGPGdnCDfRRQYRxj2ZhewNr7KHC4VBjHWXPu/Zyv6dnux9HyA9rytc2x+3Gwnn2Po/1Hs/0rnLDvcbAq42CUcVBxHHs5zvdynaeUg4rlYG3KgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHLQXzl+/fl98bbP+ZqeVS7H9L23jIsqj2MYRhdgGXMUH8fZfVjGTF38N17WcJ365eBqxkF/H2X5PuVAOcgpB8pBTjlQDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45qFiOt4fnXdzYvVznKeWgYjlYm3JQtBztH+ftX+EE5aBoOYah6Udz19kYBuWgcDmajcfes6EcdPCGtLXHtLXruU6dTyvt3I92ruSb6oyjkTcfZZbhPQcdvOf4Z9sHd9tXX1ypY+Vgqzu01euu5+71/mm9776tx/eX21xAvVkcFCzHjY+YqssoPo4bHDGFlzEMpY+VY4sfMbVncVD5PcepRSbSwyx6HMfB1RPpZxb9jiM6bnobxLG+jhUilT/K8k3GwSjjwDjIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug9xfJDOYMW47Zw4AAAAASUVORK5CYII=">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Витрати майстра манікюру</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+<style>
+/* Layout: one calm column. Month bar on top, totals and category split side by side, then the entry form and the month's list. Berry accent from gel polish, cool neutrals. */
+:root {
+  --bg: #f6f4f6;
+  --surface: #ffffff;
+  --fg: #2a2229;
+  --muted: #6c616d;
+  --line: #e4dee3;
+  --field: #faf8fa;
+  --accent: #a8205a;
+  --accent-ink: #ffffff;
+  --accent-soft: #f7e6ee;
+  --neg: #b4400f;
+  --font-body: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Unbounded', 'Onest', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #181418; --surface: #221d22; --fg: #f2ebf1; --muted: #aa9ea9; --line: #382f38;
+    --field: #1c171c; --accent: #f06fa5; --accent-ink: #1d0b13; --accent-soft: #3a2030; --neg: #f2a173;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #181418; --surface: #221d22; --fg: #f2ebf1; --muted: #aa9ea9; --line: #382f38;
+  --field: #1c171c; --accent: #f06fa5; --accent-ink: #1d0b13; --accent-soft: #3a2030; --neg: #f2a173;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+.wrap { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+.top { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; justify-content: space-between; }
+.top > div { min-width: 0; flex: 1 1 18rem; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem, 4.6vw, 1.8rem); line-height: 1.2; letter-spacing: -0.01em; }
+.lede { margin: 8px 0 0; color: var(--muted); max-width: 52ch; }
+.cur { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.cur select { min-width: 5.5rem; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.eyebrow { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+input, select, textarea {
+  width: 100%; min-width: 0; height: 44px; padding: 0 12px;
+  background: var(--field); border: 1px solid var(--line); border-radius: 10px; font-size: 16px;
+}
+textarea { height: auto; min-height: 84px; padding: 10px 12px; resize: vertical; }
+select { text-overflow: ellipsis; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); min-width: 0; }
+
+.btn {
+  height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface); cursor: pointer; font-weight: 500; white-space: nowrap;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.06); }
+.link { background: none; border: 0; padding: 0 4px; min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; color: var(--accent); font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.link.danger { color: var(--neg); }
+
+.monthbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.monthbar h2 { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; min-width: 11.5rem; text-align: center; }
+.step { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.step:hover { border-color: var(--accent); }
+.step svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.monthbar .link { margin-left: 8px; }
+
+.banner { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; background: var(--accent-soft); border-radius: 12px; padding: 12px 16px; }
+.banner p { margin: 0; flex: 1 1 16rem; }
+.warn { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--accent-soft); color: var(--neg); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; }
+@media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.total { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 6vw, 2.3rem); line-height: 1.15; margin: 6px 0 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.delta { margin: 0; color: var(--muted); }
+.income { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.stats div { display: flex; flex-direction: column; }
+.stats span { font-size: 13px; color: var(--muted); }
+.stats b { font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.neg { color: var(--neg); }
+
+.split { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.split .line { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.split .line span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.split .line span:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.split em { font-style: normal; color: var(--muted); margin-left: 6px; }
+.track { height: 8px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; }
+.fill { height: 100%; border-radius: 99px; background: var(--accent); transition: width 0.3s ease; }
+
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 12px; margin-top: 14px; }
+.fields .wide { grid-column: 1 / -1; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.err { color: var(--neg); margin: 10px 0 0; min-height: 1.4em; }
+
+.listhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.rows { list-style: none; margin: 8px 0 0; padding: 0; }
+.row { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.row:first-child { border-top: 0; }
+.row.editing { background: var(--accent-soft); margin: 0 -12px; padding-left: 12px; padding-right: 12px; border-radius: 10px; border-top-color: transparent; }
+.row .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.row .what { min-width: 0; display: flex; flex-direction: column; }
+.row .note { overflow-wrap: anywhere; }
+.row .cat { font-size: 13px; color: var(--muted); }
+.row .amt { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row .acts { grid-column: 2 / -1; display: flex; gap: 16px; justify-content: flex-end; align-items: center; }
+.empty { margin: 14px 0 4px; color: var(--muted); }
+
+details.backup summary { cursor: pointer; font-weight: 500; }
+details.backup summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.backup .inner { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.backup p { margin: 0; color: var(--muted); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.status { min-height: 1.4em; color: var(--fg); }
+
+/* iPhone and iPad: steady text size, no double-tap zoom delay, date field that fits its column */
+html { -webkit-text-size-adjust: 100%; }
+button, .step, summary { touch-action: manipulation; }
+input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-height: 44px; text-align: left; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+.row .acts { gap: 6px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head><body>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Витрати майстра манікюру</h1>
+      <p class="lede">Записуйте покупки й платежі. Сторінка сама порахує суму за місяць і покаже, на що йде найбільше.</p>
+    </div>
+    <label class="cur">Валюта
+      <select id="cur" aria-label="Валюта">
+        <option>Kč</option><option>€</option><option>₴</option><option>zł</option><option>$</option>
+      </select>
+    </label>
+  </header>
+
+  <div id="storeWarn" class="warn" role="alert" hidden>Браузер не дає зберігати дані на цій сторінці. Записи зникнуть, коли ви її закриєте. Зробіть копію внизу сторінки.</div>
+  <div id="demoBar" class="banner" hidden>
+    <p>Це приклади, щоб було видно, як усе виглядає. Коли будете готові, видаліть їх і ведіть свої записи.</p>
+    <button type="button" class="link" id="clearDemo">Видалити приклади</button>
+  </div>
+
+  <div class="monthbar">
+    <button type="button" class="step" id="prev" aria-label="Попередній місяць"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="monthLabel" aria-live="polite"></h2>
+    <button type="button" class="step" id="next" aria-label="Наступний місяць"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="link" id="today">Поточний місяць</button>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="totalLabel">
+      <div class="eyebrow" id="totalLabel">Витрати за місяць</div>
+      <div class="total" id="total">0</div>
+      <p class="delta" id="delta"></p>
+      <div class="income">
+        <label for="incomeInput">Дохід за місяць (необов'язково)
+          <input id="incomeInput" type="text" inputmode="decimal" placeholder="Наприклад, 28 000" autocomplete="off">
+        </label>
+        <div class="stats" id="incStats"></div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="splitHead">
+      <h3 class="eyebrow" id="splitHead">За категоріями</h3>
+      <ul class="split" id="split"></ul>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="formHead">
+    <h3 class="eyebrow" id="formHead">Нова витрата</h3>
+    <form id="form" novalidate>
+      <div class="fields">
+        <label for="fDate">Дата<input id="fDate" type="date" required></label>
+        <label for="fCat">Категорія<select id="fCat"></select></label>
+        <label for="fAmount">Сума<input id="fAmount" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></label>
+        <label for="fNote" class="wide">Що купили або оплатили<input id="fNote" type="text" maxlength="200" placeholder="Наприклад, гель-лак, 3 шт." autocomplete="off"></label>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="actions">
+        <button type="submit" class="btn primary" id="submit">Додати витрату</button>
+        <button type="button" class="link" id="cancelEdit" hidden>Скасувати зміни</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="listHead">
+    <div class="listhead">
+      <h3 class="eyebrow" id="listHead">Записи за місяць</h3>
+      <span class="muted num" id="count"></span>
+    </div>
+    <ul class="rows" id="rows"></ul>
+    <p class="empty" id="empty" hidden>У цьому місяці ще немає витрат. Додайте першу у формі вище.</p>
+  </section>
+
+  <section class="card">
+    <details class="backup">
+      <summary>Копія даних</summary>
+      <div class="inner">
+        <p>Записи зберігаються в цьому браузері на цьому пристрої. Щоб не втратити їх або перенести на інший пристрій, скопіюйте копію й збережіть у нотатках чи месенджері.</p>
+        <div class="btnrow">
+          <button type="button" class="btn" id="copyBackup">Скопіювати копію</button>
+          <button type="button" class="btn" id="copyTable">Скопіювати таблицю для Excel</button>
+        </div>
+        <label for="box">Сюди вставте копію, щоб відновити (замінить поточні записи)
+          <textarea id="box" spellcheck="false"></textarea>
+        </label>
+        <div class="btnrow"><button type="button" class="btn" id="restore">Відновити з копії</button></div>
+        <div class="status" id="backupMsg" role="status"></div>
+      </div>
+    </details>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'nail-expenses-v1';
+  var CATS = [
+    ['Матеріали', 'гель-лаки, база, топ'],
+    ['Одноразове', 'пилки, бафи, серветки'],
+    ['Інструменти', 'фрези, лампа, апарат'],
+    ['Стерилізація', 'антисептик, крафт-пакети'],
+    ['Оренда', 'кабінет, робоче місце'],
+    ['Реклама', 'Instagram, візитки'],
+    ['Навчання', 'курси, вебінари'],
+    ['Інше', 'решта витрат']
+  ];
+  var CAT_NAMES = CATS.map(function (c) { return c[0]; });
+  var CURS = ['Kč', '€', '₴', 'zł', '$'];
+  var MONTHS = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+  var MONTHS_LOC = ['січні', 'лютому', 'березні', 'квітні', 'травні', 'червні', 'липні', 'серпні', 'вересні', 'жовтні', 'листопаді', 'грудні'];
+  var nf = new Intl.NumberFormat('uk-UA', { maximumFractionDigits: 2 });
+  var counter = 0;
+  var storageOk = true;
+
+  function $(id) { return document.getElementById(id); }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function uid() { counter += 1; return Date.now().toString(36) + counter + Math.random().toString(36).slice(2, 5); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function keyOf(y, m) { var d = new Date(y, m, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
+  function parseAmount(s) {
+    var n = Number(String(s).replace(/[\s\u00a0]/g, '').replace(',', '.'));
+    return isFinite(n) ? Math.round(n * 100) / 100 : NaN;
+  }
+
+  function sanitize(o) {
+    if (!o || !Array.isArray(o.expenses)) return null;
+    var ex = [];
+    o.expenses.forEach(function (e) {
+      if (!e || typeof e.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) return;
+      var a = Number(e.amount);
+      if (!isFinite(a) || a <= 0) return;
+      ex.push({
+        id: String(e.id || uid()), date: e.date,
+        cat: CAT_NAMES.indexOf(e.cat) >= 0 ? e.cat : 'Інше',
+        note: String(e.note || '').slice(0, 200),
+        amount: Math.round(a * 100) / 100, demo: !!e.demo
+      });
+    });
+    var inc = {};
+    if (o.income && typeof o.income === 'object') {
+      Object.keys(o.income).forEach(function (k) {
+        var v = Number(o.income[k]);
+        if (/^\d{4}-\d{2}$/.test(k) && isFinite(v) && v > 0) inc[k] = v;
+      });
+    }
+    return {
+      currency: CURS.indexOf(o.currency) >= 0 ? o.currency : 'Kč',
+      expenses: ex, income: inc,
+      demo: ex.some(function (e) { return e.demo; })
+    };
+  }
+
+  function seed() {
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth(), out = [];
+    function add(mo, d, cat, note, amt) { out.push({ id: uid(), date: ymd(new Date(y, mo, d)), cat: cat, note: note, amount: amt, demo: true }); }
+    add(m, 2, 'Оренда', 'Оренда кабінету', 6500);
+    add(m, 4, 'Матеріали', 'Гель-лаки, 6 шт.', 1740);
+    add(m, 7, 'Одноразове', 'Пилки та бафи, 100 шт.', 320);
+    add(m, 9, 'Реклама', 'Реклама в Instagram', 900);
+    add(m, 12, 'Стерилізація', 'Крафт-пакети й антисептик', 410);
+    add(m, 15, 'Інструменти', 'Фрези для апарата', 780);
+    add(m - 1, 3, 'Оренда', 'Оренда кабінету', 6500);
+    add(m - 1, 6, 'Матеріали', 'База, топ, дегідратор', 1250);
+    add(m - 1, 14, 'Одноразове', 'Серветки, рукавички', 380);
+    add(m - 1, 20, 'Навчання', 'Онлайн-курс з дизайну нігтів', 2400);
+    return { currency: 'Kč', expenses: out, income: {}, demo: true };
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      return raw ? sanitize(JSON.parse(raw)) : null;
+    } catch (e) { storageOk = false; return null; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); storageOk = true; }
+    catch (e) { storageOk = false; }
+    $('storeWarn').hidden = storageOk;
+  }
+
+  var state = load() || seed();
+  var today = new Date();
+  var view = { y: today.getFullYear(), m: today.getMonth() };
+  var editingId = null, pendingDel = null;
+
+  function fmt(n) { return nf.format(n) + '\u00a0' + state.currency; }
+  function monthItems(key) { return state.expenses.filter(function (e) { return e.date.slice(0, 7) === key; }); }
+  function sum(list) { return Math.round(list.reduce(function (s, e) { return s + e.amount; }, 0) * 100) / 100; }
+
+  function renderMonth() {
+    $('monthLabel').textContent = MONTHS[view.m] + ' ' + view.y;
+    var inc = state.income[keyOf(view.y, view.m)];
+    $('incomeInput').value = inc ? String(inc).replace('.', ',') : '';
+  }
+
+  function renderIncome(total) {
+    var inc = state.income[keyOf(view.y, view.m)];
+    var box = $('incStats');
+    if (!inc) { box.innerHTML = '<span>Вкажіть дохід, щоб побачити залишок.</span>'; return; }
+    var left = Math.round((inc - total) * 100) / 100;
+    var pct = Math.round(total / inc * 100);
+    box.innerHTML =
+      '<div><span>Залишок після витрат</span><b class="' + (left < 0 ? 'neg' : '') + '">' + esc(fmt(left)) + '</b></div>' +
+      '<div><span>Витрати від доходу</span><b>' + pct + '%</b></div>';
+  }
+
+  function renderSummary() {
+    var key = keyOf(view.y, view.m);
+    var items = monthItems(key);
+    var total = sum(items);
+    $('total').textContent = fmt(total);
+
+    var pd = new Date(view.y, view.m - 1, 1);
+    var ptotal = sum(monthItems(keyOf(pd.getFullYear(), pd.getMonth())));
+    var loc = MONTHS_LOC[pd.getMonth()];
+    var text;
+    if (ptotal === 0) text = 'У попередньому місяці записів немає.';
+    else {
+      var diff = total - ptotal;
+      var pct = Math.round(Math.abs(diff) / ptotal * 100);
+      if (pct === 0) text = 'Майже стільки ж, як у ' + loc + '.';
+      else text = 'На ' + pct + '% ' + (diff > 0 ? 'більше' : 'менше') + ', ніж у ' + loc + '.';
+    }
+    $('delta').textContent = text;
+    renderIncome(total);
+
+    var byCat = {};
+    items.forEach(function (e) { byCat[e.cat] = (byCat[e.cat] || 0) + e.amount; });
+    var cats = Object.keys(byCat).sort(function (a, b) { return byCat[b] - byCat[a]; });
+    if (!cats.length) {
+      $('split').innerHTML = '<li class="muted">Розбивка з\u2019явиться, коли додасте витрати.</li>';
+      return;
+    }
+    $('split').innerHTML = cats.map(function (c) {
+      var v = Math.round(byCat[c] * 100) / 100;
+      var p = total > 0 ? v / total * 100 : 0;
+      return '<li><div class="line"><span>' + esc(c) + '</span><span>' + esc(fmt(v)) +
+        '<em>' + Math.round(p) + '%</em></span></div>' +
+        '<div class="track"><div class="fill" style="width:' + p.toFixed(1) + '%"></div></div></li>';
+    }).join('');
+  }
+
+  function renderList() {
+    var items = monthItems(keyOf(view.y, view.m)).sort(function (a, b) {
+      return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+    });
+    $('count').textContent = items.length ? items.length + ' зап.' : '';
+    $('empty').hidden = items.length > 0;
+    $('rows').innerHTML = items.map(function (e) {
+      var d = new Date(e.date + 'T00:00:00').toLocaleDateString('uk-UA', { day: 'numeric', month: 'short' });
+      var acts = pendingDel === e.id
+        ? '<span class="muted">Видалити запис?</span>' +
+          '<button type="button" class="link danger" data-act="del-yes" data-id="' + esc(e.id) + '">Так, видалити</button>' +
+          '<button type="button" class="link" data-act="del-no" data-id="' + esc(e.id) + '">Ні</button>'
+        : '<button type="button" class="link" data-act="edit" data-id="' + esc(e.id) + '">Змінити</button>' +
+          '<button type="button" class="link danger" data-act="del" data-id="' + esc(e.id) + '">Видалити</button>';
+      return '<li class="row' + (editingId === e.id ? ' editing' : '') + '">' +
+        '<div class="when">' + esc(d) + '</div>' +
+        '<div class="what"><span class="note">' + esc(e.note || e.cat) + '</span><span class="cat">' + esc(e.cat) + '</span></div>' +
+        '<div class="amt">' + esc(fmt(e.amount)) + '</div>' +
+        '<div class="acts">' + acts + '</div></li>';
+    }).join('');
+  }
+
+  function renderBanner() { $('demoBar').hidden = !state.demo; }
+  function renderAll() { renderMonth(); renderSummary(); renderList(); renderBanner(); }
+
+  function setView(y, m) {
+    var d = new Date(y, m, 1);
+    view = { y: d.getFullYear(), m: d.getMonth() };
+    pendingDel = null;
+    renderAll();
+  }
+
+  function resetForm() {
+    editingId = null;
+    $('fAmount').value = '';
+    $('fNote').value = '';
+    $('submit').textContent = 'Додати витрату';
+    $('cancelEdit').hidden = true;
+    $('err').textContent = '';
+  }
+
+  /* init controls */
+  $('fCat').innerHTML = CATS.map(function (c) {
+    return '<option value="' + esc(c[0]) + '">' + esc(c[0]) + ' (' + esc(c[1]) + ')</option>';
+  }).join('');
+  $('fDate').value = ymd(today);
+  $('cur').value = state.currency;
+  $('storeWarn').hidden = storageOk;
+
+  $('cur').addEventListener('change', function () {
+    state.currency = this.value; save(); renderAll();
+  });
+  $('prev').addEventListener('click', function () { setView(view.y, view.m - 1); });
+  $('next').addEventListener('click', function () { setView(view.y, view.m + 1); });
+  $('today').addEventListener('click', function () { var n = new Date(); setView(n.getFullYear(), n.getMonth()); });
+
+  $('incomeInput').addEventListener('input', function () {
+    var key = keyOf(view.y, view.m);
+    var v = parseAmount(this.value);
+    if (v > 0) state.income[key] = v; else delete state.income[key];
+    save();
+    renderIncome(sum(monthItems(key)));
+  });
+
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var date = $('fDate').value;
+    var amount = parseAmount($('fAmount').value);
+    if (!date) { $('err').textContent = 'Вкажіть дату.'; return; }
+    if (!(amount > 0)) { $('err').textContent = 'Введіть суму більше нуля, наприклад 350 або 349,90.'; return; }
+    var rec = { date: date, cat: $('fCat').value, note: $('fNote').value.trim(), amount: amount };
+    if (editingId) {
+      state.expenses.forEach(function (e) {
+        if (e.id === editingId) { e.date = rec.date; e.cat = rec.cat; e.note = rec.note; e.amount = rec.amount; e.demo = false; }
+      });
+    } else {
+      rec.id = uid(); rec.demo = false;
+      state.expenses.push(rec);
+    }
+    state.demo = state.expenses.some(function (e) { return e.demo; });
+    save();
+    resetForm();
+    var d = new Date(date + 'T00:00:00');
+    view = { y: d.getFullYear(), m: d.getMonth() };
+    renderAll();
+    $('fAmount').focus();
+  });
+
+  $('cancelEdit').addEventListener('click', function () { resetForm(); renderList(); });
+
+  $('rows').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('button[data-act]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-id'), act = btn.getAttribute('data-act');
+    if (act === 'del') { pendingDel = id; renderList(); return; }
+    if (act === 'del-no') { pendingDel = null; renderList(); return; }
+    if (act === 'del-yes') {
+      state.expenses = state.expenses.filter(function (e) { return e.id !== id; });
+      state.demo = state.expenses.some(function (e) { return e.demo; });
+      pendingDel = null;
+      if (editingId === id) resetForm();
+      save(); renderAll(); return;
+    }
+    if (act === 'edit') {
+      var e = state.expenses.filter(function (x) { return x.id === id; })[0];
+      if (!e) return;
+      editingId = id; pendingDel = null;
+      $('fDate').value = e.date; $('fCat').value = e.cat;
+      $('fAmount').value = String(e.amount).replace('.', ',');
+      $('fNote').value = e.note;
+      $('submit').textContent = 'Зберегти зміни';
+      $('cancelEdit').hidden = false;
+      $('err').textContent = '';
+      renderList();
+      $('form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      $('fAmount').focus();
+    }
+  });
+
+  $('clearDemo').addEventListener('click', function () {
+    state.expenses = state.expenses.filter(function (e) { return !e.demo; });
+    state.demo = false;
+    save(); resetForm(); renderAll();
+  });
+
+  /* backup */
+  function msg(t) { $('backupMsg').textContent = t; }
+  function copyText(text, okMsg) {
+    var fallback = function () {
+      var box = $('box');
+      box.value = text; box.focus(); box.select();
+      msg('Автоматично скопіювати не вдалося. Текст виділено в полі вище, натисніть Ctrl+C (на телефоні утримайте і виберіть «Копіювати»).');
+    };
+    try { navigator.clipboard.writeText(text).then(function () { msg(okMsg); }, fallback); }
+    catch (e) { fallback(); }
+  }
+  $('copyBackup').addEventListener('click', function () {
+    copyText(JSON.stringify(state), 'Копію скопійовано. Вставте її в нотатки або месенджер.');
+  });
+  $('copyTable').addEventListener('click', function () {
+    var rows = ['Дата\tКатегорія\tОпис\tСума'];
+    state.expenses.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }).forEach(function (e) {
+      rows.push([e.date, e.cat, e.note.replace(/[\t\r\n]+/g, ' '), String(e.amount).replace('.', ',')].join('\t'));
+    });
+    copyText(rows.join('\n'), 'Таблицю скопійовано. Вставте її в Excel або Google Таблиці.');
+  });
+  $('restore').addEventListener('click', function () {
+    var raw = $('box').value.trim();
+    if (!raw) { msg('Спочатку вставте копію у поле вище.'); return; }
+    var next = null;
+    try { next = sanitize(JSON.parse(raw)); } catch (e) { next = null; }
+    if (!next) { msg('Це не схоже на копію цієї сторінки. Скопіюйте її ще раз кнопкою «Скопіювати копію».'); return; }
+    state = next;
+    save(); resetForm(); $('cur').value = state.currency; renderAll();
+    msg('Відновлено записів: ' + state.expenses.length + '.');
+  });
+
+  renderAll();
+})();
+</script>
+</body></html>
